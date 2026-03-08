@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   // Priority 2: Use the hardcoded key provided in your query
   const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyDbyGKXa88iiWJNn6cZAsTAM72PdnZTh-g";
   
-  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${AIzaSyDbyGKXa88iiWJNn6cZAsTAM72PdnZTh-g}`;
+  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
   // Only allow POST requests from your frontend
   if (req.method !== 'POST') {
@@ -40,4 +40,5 @@ export default async function handler(req, res) {
     console.error("Backend Proxy Error:", error);
     res.status(500).json({ error: 'Failed to communicate with AI server' });
   }
+
 }
